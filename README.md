@@ -1,137 +1,261 @@
+# UpLift – Tutor Marketplace
 
-# UpLift
+UpLift is a tutoring marketplace application that connects students with tutors. It helps students discover tutors, arrange learning sessions, and manage bookings and payments through one platform.
 
-## Target Platforms
+The project is being developed as a team software engineering project.
 
-UpLift is scoped for **Android** and **iOS** mobile devices:
+## 1. Target Platforms
 
-- **Android:** Supported on Windows, macOS, and Linux via Android Studio (SDK + emulator) or a physical Android device with USB debugging enabled.
-- **iOS:** Requires **macOS** with **Xcode** installed (and CocoaPods for native iOS plugins) to build and run on an iOS Simulator or iPhone.
+UpLift is initially designed for Android and iOS mobile devices.
 
-UpLift is a tutoring mobile application built with **Flutter** and **Supabase**, guided by the team's Figma design system and shared `AppTheme` tokens.
+- **Android:** Development is supported on Windows, macOS, and Linux using Android Studio or a physical Android device.
+- **iOS:** Building and running the iOS application requires macOS with Xcode installed.
 
-## Repository Structure
+The administrator dashboard will be developed separately as a web application.
+
+## 2. Key Features
+
+### Students
+- Create and manage an account.
+- Browse and search for tutors.
+- View tutor profiles and teaching availability.
+- Request tutoring sessions.
+- Make payments and manage bookings.
+- Review completed sessions.
+
+### Tutors
+- Register and submit a tutor application.
+- Manage their profile and teaching subjects.
+- Set teaching availability and methods.
+- Accept or reject booking requests.
+- Track sessions and earnings.
+
+### Administrators
+- Review and approve tutor applications.
+- Manage users and platform activities.
+- Handle refund requests and disputes.
+- Monitor bookings and payments.
+
+## 3. Technology Stack
+
+| Component | Technology |
+|---|---|
+| Mobile Application | Flutter (Dart) |
+| Backend Platform | Supabase |
+| Database | PostgreSQL |
+| Authentication | Supabase Auth |
+| File Storage | Supabase Storage |
+| Payment Integration | Chapa |
+| Admin Dashboard | Web application (technology to be finalized) |
+
+## 4. Repository Structure
 
 ```text
 uplift-app/
-├── mobile/                  # Flutter application
+├── admin/                  # Administrator web application
+├── mobile/                 # Flutter mobile application
 │   ├── lib/
 │   │   ├── theme/
 │   │   │   └── app_theme.dart
 │   │   └── main.dart
 │   └── pubspec.yaml
-├── supabase/
-│   └── schema.sql           # Core database schema (profiles, tutor_profiles, bookings, messages, reviews)
+├── supabase/               # Backend and database configuration
+├── docs/                   # Project documentation
+│   └── SDA.md
 └── README.md
-
 ```
 
-## Installing Flutter & Dart
+## 5. Development Environment Setup
 
-Flutter includes the Dart SDK, so installing the Flutter SDK gives you both `flutter` and `dart` commands.
+### 5.1 Install Flutter and Dart
 
-1. **Download and extract the Flutter SDK:**
-* Download a stable Flutter SDK release for your operating system and extract it to a clean directory path without spaces or special characters (for example, `C:\flutter` or `~/development/flutter`).
+Flutter includes the Dart SDK, so installing Flutter provides both `flutter` and `dart` commands.
 
+1. Download the stable Flutter SDK from the [official Flutter installation guide](https://docs.flutter.dev/get-started/install).
+2. Extract the SDK into a suitable directory.
+   - Windows example: `C:\flutter`
+   - macOS/Linux example: `~/development/flutter`
+3. Add the Flutter SDK's `bin` directory to your system PATH.
+4. Restart your terminal and code editor.
 
-2. **Add Flutter and Dart to `PATH`:**
-* **Windows (PowerShell / CMD / Git Bash):** Add `<your-flutter-sdk-path>\bin` to your user or system **Environment Variables → Path**, then restart your terminal and editor.
-* **macOS / Linux:** Add `export PATH="$PATH:<your-flutter-sdk-path>/bin"` to your shell configuration (`~/.zshrc` or `~/.bashrc`) and reload it (`source ~/.zshrc` or `source ~/.bashrc`).
+Verify the installation:
 
-
-3. **Enable Windows Developer Mode (Windows Users):**
-* Flutter plugins on Windows typically require symlink support.
-* Open Developer Settings (`start ms-settings:developers` in PowerShell/CMD, or `cmd //c start ms-settings:developers` in Git Bash) and switch **Developer Mode** **On**.
-
-
-4. **Verify installation:**
 ```bash
 flutter --version
 dart --version
 flutter doctor
-
 ```
 
+Resolve the important issues reported by `flutter doctor` before starting development.
 
-Resolve any critical issues flagged by `flutter doctor` (such as Android SDK, emulator, or IDE setup).
+### 5.2 Android Development Setup
 
-## Running & Testing on Android
+To build and run the application on Android:
 
-You can view and test how the app looks and behaves using either an **Android Studio emulator** or a **physical Android phone** (or both):
+1. Install [Android Studio](https://developer.android.com/studio).
+2. Install the Android SDK and required SDK tools.
+3. Configure an Android emulator through Android Studio's Device Manager, or connect a physical Android phone.
+4. If using a physical phone, enable USB debugging and authorize your computer.
 
-* **Android Studio (SDK + Emulator):** Install Android Studio to get the Android SDK tools and create a virtual phone in **Device Manager** to preview layouts, `AppTheme` styling, and UI states on screen without needing a cable.
-* **Physical Android Phone:** Enable **USB debugging** in your phone's Developer Options, connect it via USB, authorize your computer on the phone, and run `flutter run` (often lighter on RAM and CPU than running an emulator).
+Check available devices:
 
-Run `flutter devices` in your terminal to check connected devices/emulators before running `flutter run`.
+```bash
+flutter devices
+```
 
-## Local Project Setup
+### 5.3 iOS Development Setup
 
-1. **Clone the repository:**
+For iOS development:
+
+1. Use a Mac computer.
+2. Install [Xcode](https://developer.apple.com/xcode/).
+3. Install CocoaPods if required by the project's native plugins.
+4. Configure an iOS Simulator or connect an iPhone.
+
+Windows and Linux users can develop the Flutter application for Android, but cannot build the iOS application locally.
+
+## 6. Local Project Setup
+
+### Step 1: Clone the Repository
+
 ```bash
 git clone https://github.com/ABELMATHIOS/uplift-app.git
-cd uplift-app
-
 ```
 
+Enter the project directory:
 
-2. **Install dependencies and run static analysis:**
+```bash
+cd uplift-app
+```
+
+### Step 2: Open the Mobile Application
+
 ```bash
 cd mobile
-flutter pub get
-flutter analyze
-
 ```
 
+### Step 3: Install Dependencies
 
-3. **Apply the Supabase database schema:**
-* Open your shared Supabase project's **SQL Editor**.
-* Paste and run `supabase/schema.sql`.
-* Confirm `profiles`, `tutor_profiles`, `bookings`, `messages`, and `reviews` are present in the **Table Editor**.
+```bash
+flutter pub get
+```
 
+### Step 4: Check the Project
 
+Run Flutter's static analysis:
 
-## Architecture & Core Rules
+```bash
+flutter analyze
+```
 
-* **Theme & Design System:** Use `AppTheme.lightTheme` and `AppColors` from `mobile/lib/theme/app_theme.dart` together with the Figma design reference rather than hard-coding one-off colors or font sizes across screens.
-* **Data & Auth:** Flutter connects directly to Supabase for authentication, user and tutor profiles, bookings, messages, and reviews.
-* **8-State Booking Lifecycle:** Track bookings across `pending`, `accepted`, `verifying`, `confirmed`, `rejected`, `expired`, `cancelled`, and `disputed`. Do not mark a payment as `confirmed` until server/verification confirmation succeeds.
-* **Shared Error & Network Rules:**
-* Display clear field validation errors (such as invalid credentials or an already-used email) under the relevant field after input/blur.
-* Display an offline banner or full-screen error with a **Retry** action when network or server requests fail.
-* Handle taken booking slots and in-progress `verifying` payment states explicitly.
-* Keep out-of-scope v1 items (such as full automated refunds, rescheduling, or complex dispute workflows) clearly scoped rather than half-built.
+Resolve any issues before contributing changes.
 
+### Step 5: Run the Application
 
+Make sure an emulator or physical device is connected, then run:
 
-## Team Ownership & Git Workflow
+```bash
+flutter run
+```
 
-* **Abel:** Repo setup, `AppTheme`, shared UI/network states, and navigation foundation.
-* **Segni:** Supabase schema/RLS, authentication, and profile / account status flows.
-* **Siraj:** Tutor discovery, search/filters, tutor details, and tutor schedule/request views.
-* **Liul:** Booking creation, student bookings list, and 8-state booking transitions.
-* **Gersam:** Payment initiation/verification (`verifying` to `confirmed`), booking messages, and session reviews.
+## 7. Development Guidelines
 
-### Branch & PR Workflow
+### Theme and Design System
 
-1. Sync with `main` before starting a new task:
+Use the shared theme and styling definitions in:
+
+```text
+mobile/lib/theme/app_theme.dart
+```
+
+Use the shared `AppTheme` and `AppColors` instead of introducing unrelated colors and styling throughout the application.
+
+Follow the team's agreed Figma design reference when implementing screens.
+
+### Code Quality
+
+- Keep code organized and readable.
+- Use meaningful names for files, classes, and variables.
+- Avoid duplicating existing functionality.
+- Run `flutter analyze` before submitting changes.
+- Follow the agreed project architecture and SDA.
+
+## 8. Git and Contribution Workflow
+
+All team members should follow the same Git workflow when contributing.
+
+### Step 1: Update Your Local Main Branch
+
 ```bash
 git checkout main
 git pull origin main
-
 ```
 
+### Step 2: Create a Feature Branch
 
-2. Create a feature branch:
+Create a separate branch for each assigned task.
+
 ```bash
 git checkout -b feat/<your-name>-<short-task>
-
 ```
 
+Example:
 
-3. Run `flutter analyze` before committing, push your branch, and open a Pull Request to `main`.
-
+```bash
+git checkout -b feat/abel-mobile-navigation
 ```
 
-*Verification:* Save this into `uplift-app/README.md`, run `git status` in your terminal to confirm `README.md` is in the repository root, and inspect the rendered file on GitHub after pushing.
+### Step 3: Implement Your Task
 
+Work only on the feature or issue assigned to you.
+
+### Step 4: Check Your Changes
+
+For Flutter changes:
+
+```bash
+flutter analyze
 ```
+
+### Step 5: Commit and Push
+
+```bash
+git add .
+git commit -m "feat: describe your changes"
+git push -u origin feat/<your-name>-<short-task>
+```
+
+### Step 6: Open a Pull Request
+
+- Open a Pull Request targeting `main`.
+- Link the related GitHub Issue.
+- Explain what you implemented.
+- Wait for review before merging.
+
+Do not push unfinished work directly to `main`.
+
+## 9. Team Members
+
+- Siraj
+- Liul
+- Segni
+- Gersam
+- Abel
+
+Individual responsibilities and assigned tasks will be managed through GitHub Issues.
+
+## 10. Project Documentation
+
+For the detailed system design, architecture, database planning, workflows, and business rules, see:
+
+- [Software Design and Architecture (SDA)](docs/SDA.md)
+
+## 11. Project Status
+
+**Current stage:** Initial repository setup and team planning.
+
+Installation and development instructions will be updated as the project configuration and features are implemented.
+
+---
+
+Developed as a team software engineering project.
