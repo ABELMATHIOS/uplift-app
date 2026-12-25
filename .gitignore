@@ -1,0 +1,38 @@
+# ---- Secrets (NEVER commit) ----
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.jks
+*.keystore
+key.properties
+**/key.properties
+google-services.json
+GoogleService-Info.plist
+
+# ---- Supabase local files ----
+supabase/.temp/
+supabase/.branches/
+
+# ---- Admin web app (Next.js) ----
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+
+# ---- Flutter and Android build output ----
+**/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+*.apk
+*.aab
+
+# ---- Editor and system files ----
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
