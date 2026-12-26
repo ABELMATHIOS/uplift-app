@@ -36,3 +36,7 @@ mobile/android/local.properties
 .DS_Store
 Thumbs.db
 *.log
+# ---- Flutter local config with real keys ----
+mobile/dart_defines.json
+mobile/dart_defines.*.json
+!mobile/dart_defines.example.json
