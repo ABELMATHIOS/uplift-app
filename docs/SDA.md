@@ -4,8 +4,8 @@
 | Document Information | Details |
 |---|---|
 | Project | UpLift |
-| Document Version | 1.1 |
-| Date | 18 December 2026 |
+| Document Version | 1.2 |
+| Date | 1 January 2027 |
 | Status | Updated for MVP planning — pending team review |
 | Architecture | Modular Monolithic |
 | System Structure | Client-Server |
@@ -30,6 +30,11 @@
 | 7 | 5.4 | Lessons with no confirmations are not completed automatically; they appear in the admin exceptions list. | Resolves part of open item 6 |
 | 8 | 10 | Open items updated: Next.js and tutor documents resolved. | Decisions D9, D1 |
 | 9 | 11 | New section listing postponed features. | Nothing forgotten |
+| 10 | 4.3, 10 | Email confirmation is turned off for the demo. | Open item 8 resolved |
+| 11 | 5.3 | Lesson duration is 60 to 240 minutes in 30-minute steps; a lesson must fit inside one of the tutor's weekly availability blocks; times are in Addis Ababa time. | Built in UP-16a |
+| 12 | 8.2 | After the start time a lesson can no longer be cancelled in the app; a problem with a lesson is handled by an admin. A late cancellation is flagged for review, not cancelled automatically. | Built in UP-16c |
+| 13 | 8.3 | Expiry of unanswered requests and unpaid bookings runs every 5 minutes. | Built in UP-17 |
+| 14 | 5.4 | Chat opens once a booking exists between the student and the tutor; admins can read conversations. Reviews are made by the student of a completed booking, once. | Built in UP-07 |
 
 ---
 
@@ -210,7 +215,7 @@ Administrators **cannot** mark a payment as successful. Payment status changes o
 | Tutor | Admin approval required |
 | Administrator | Securely provisioned in the database |
 
-Students can use the platform after registration. If email confirmation is turned on, a student must confirm their email address first. This is the only "verification" required.
+Students can use the platform after registration. Email confirmation is turned **off** for the first release and the demo, so a student can use the app straight after registering. If it is turned on later, a student must confirm their email address first. This is the only "verification" required.
 
 Tutors must be approved before appearing in student searches or receiving bookings.
 
@@ -245,7 +250,7 @@ Tutors select one of three teaching methods: Online, In-person, or Both. Student
 
 ## 5.3 Booking Workflow
 
-The first release supports **preferred-time requests**: the student proposes a date and time, and the tutor reviews the request. The system checks the proposed time against the tutor's weekly hours and against existing accepted or confirmed bookings. Published slot selection is postponed (Section 11).
+The first release supports **preferred-time requests**: the student proposes a date and time, and the tutor reviews the request. The system checks the proposed time against the tutor's weekly hours and against existing accepted or confirmed bookings. A lesson lasts 60 to 240 minutes in 30-minute steps, must fit inside one of the tutor's weekly availability blocks on one day, and times are read in Addis Ababa time. Published slot selection is postponed (Section 11).
 
 ```text
 Student Selects Tutor
@@ -425,7 +430,8 @@ Commission calculations are performed only by the backend. Rounding to whole ETB
 
 - More than 48 hours before the session: eligible for a full refund request.
 - Within 48 hours: administrative review is required.
-- After the session starts: administrative review is required.
+- After the session starts: the lesson can no longer be cancelled in the app. Any problem with the lesson is handled by an administrator.
+- Within 48 hours (exactly 48 hours counts as within): the student's cancellation does not cancel the booking; it is flagged for administrative review and nobody is refunded automatically.
 - Tutor cancellation after an accepted and paid booking: administrative review is required.
 - Before payment: no charge.
 
@@ -438,7 +444,7 @@ Refund decisions and actual refund processing are recorded separately. In the fi
 - Students have 60 minutes after tutor acceptance to complete payment.
 - Unpaid bookings expire after the payment deadline.
 
-The backend enforces these deadlines when an action is taken, and a scheduled job expires overdue bookings.
+The backend enforces these deadlines when an action is taken, and a scheduled job runs every 5 minutes to expire overdue bookings. An accepted booking also expires if the lesson start time arrives before payment.
 
 ## 8.4 Chapa: what is verified
 
@@ -500,9 +506,11 @@ The mobile application uses feature-based organization; each feature folder has 
 4. **Cancellation within 48 hours:** Define detailed administrative refund criteria. *Open.*
 5. **Tutor verification:** Resolved for the first release: degree certificate, teaching certificate, ID document, years of experience.
 6. **Admin technology:** Resolved: Next.js.
-7. **Session disputes:** Partly resolved: unconfirmed or conflicting sessions are flagged and excluded from payouts. The resolution process is still to be defined.
-8. **Email confirmation on sign-up:** Decide between custom SMTP and leaving it off for the demo.
+7. **Session disputes:** Partly resolved: cancellations that need review are flagged (built). **Still to build:** flagging confirmed lessons that one or both sides never confirm, and excluding them from payouts. The resolution process is still to be defined.
+8. **Email confirmation on sign-up:** Resolved for the first release: left off for the demo.
 9. **Fees and taxes:** Decide how payment-processing fees and taxes affect the tutor's 90% share.
+10. **Lesson price model:** Confirm with the team that the price is the tutor's hourly rate multiplied by the lesson length, rounded to two decimals. *Open.*
+11. **Admin handling of flagged bookings:** Define what an admin can do with a booking flagged for review (approve the cancellation, refuse it, open a dispute). *Open.*
 
 These items must not be treated as confirmed technical capabilities until verified.
 
