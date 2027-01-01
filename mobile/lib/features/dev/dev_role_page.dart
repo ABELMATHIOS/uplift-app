@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../shared/widgets/app_button.dart';
+
 /// Development-only start page. Real login arrives with UP-06,
 /// which will replace this page with the sign-in screen.
 class DevRolePage extends StatelessWidget {
@@ -26,6 +28,12 @@ class DevRolePage extends StatelessWidget {
               ElevatedButton(
                 onPressed: () => context.pushNamed('tutor-home'),
                 child: const Text('Tutor'),
+              ),
+              const SizedBox(height: 12),
+              AppButton(
+                label: 'Component gallery',
+                variant: AppButtonVariant.secondary,
+                onPressed: () => context.push('/dev/gallery'),
               ),
             ],
           ),

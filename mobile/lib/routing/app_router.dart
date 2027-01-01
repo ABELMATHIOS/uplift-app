@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/dev/component_gallery_page.dart';
 import '../features/dev/dev_role_page.dart';
 import '../features/shell/role_shell.dart';
 import '../shared/widgets/placeholder_page.dart';
@@ -49,6 +51,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'dev',
         builder: (context, state) => const DevRolePage(),
       ),
+      if (kDebugMode)
+        GoRoute(
+          path: '/dev/gallery',
+          name: 'dev-gallery',
+          builder: (context, state) => const ComponentGalleryPage(),
+        ),
       _roleShell('student'),
       _roleShell('tutor'),
     ],
