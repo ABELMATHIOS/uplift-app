@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_tokens.dart';
 import 'app_button.dart';
 
 class EmptyState extends StatelessWidget {
@@ -27,7 +28,7 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 56, color: theme.colorScheme.outline),
+            Icon(icon, size: 56, color: AppTokens.outline),
             const SizedBox(height: 16),
             Text(
               title,

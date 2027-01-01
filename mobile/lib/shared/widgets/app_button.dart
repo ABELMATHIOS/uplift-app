@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_tokens.dart';
+
 enum AppButtonVariant { primary, secondary }
 
 class AppButton extends StatelessWidget {
@@ -44,8 +46,16 @@ class AppButton extends StatelessWidget {
             ],
           );
 
-    const style = ButtonStyle(
-      minimumSize: WidgetStatePropertyAll(Size.fromHeight(48)),
+    final shape = WidgetStatePropertyAll<OutlinedBorder>(
+      RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    );
+    const size = WidgetStatePropertyAll<Size>(Size.fromHeight(48));
+
+    final filledStyle = ButtonStyle(minimumSize: size, shape: shape);
+    final outlinedStyle = ButtonStyle(
+      minimumSize: size,
+      shape: shape,
+      side: const WidgetStatePropertyAll(BorderSide(color: AppTokens.primary)),
     );
 
     return SizedBox(
@@ -53,12 +63,12 @@ class AppButton extends StatelessWidget {
       child: variant == AppButtonVariant.primary
           ? FilledButton(
               onPressed: effectiveOnPressed,
-              style: style,
+              style: filledStyle,
               child: content,
             )
           : OutlinedButton(
               onPressed: effectiveOnPressed,
-              style: style,
+              style: outlinedStyle,
               child: content,
             ),
     );

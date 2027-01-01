@@ -51,19 +51,34 @@ class ComponentGalleryPage extends StatelessWidget {
             ],
           ),
           _Section(
-            title: 'EmptyState',
+            title: 'EmptyState (N-08)',
             children: [
-              const EmptyState(
+              EmptyState(
                 icon: Icons.chat_bubble_outline,
                 title: 'No messages yet',
-                message: 'When you book a tutor, your conversation will appear here.',
-              ),
-              EmptyState(
-                icon: Icons.event_busy,
-                title: 'No lessons yet',
-                message: 'Find a tutor and request your first lesson.',
+                message: 'Messages with your tutors will appear here.',
                 actionLabel: 'Find a tutor',
                 onAction: () {},
+              ),
+              const EmptyState(
+                icon: Icons.notifications_none,
+                title: 'You are all caught up',
+                message: 'New updates will appear here.',
+              ),
+              const EmptyState(
+                icon: Icons.inbox,
+                title: 'No requests right now',
+                message: 'New lesson requests will show up here.',
+              ),
+              const EmptyState(
+                icon: Icons.calendar_today,
+                title: 'No lessons yet',
+                message: 'Confirmed lessons will appear here.',
+              ),
+              const EmptyState(
+                icon: Icons.payments,
+                title: 'No earnings yet',
+                message: 'Completed lessons will appear here.',
               ),
             ],
           ),

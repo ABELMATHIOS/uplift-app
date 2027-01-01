@@ -1,6 +1,16 @@
 import 'package:flutter/material.dart';
 
-enum StatusTone { success, warning, info, danger, neutral }
+import '../../core/theme/app_tokens.dart';
+
+enum StatusTone {
+  success,
+  warning,
+  info,
+  danger,
+  solidDanger,
+  mismatch,
+  neutral,
+}
 
 class StatusPalette {
   const StatusPalette(this.background, this.foreground);
@@ -12,53 +22,64 @@ class StatusPalette {
 StatusPalette paletteFor(StatusTone tone) {
   return switch (tone) {
     StatusTone.success => const StatusPalette(
-      Color(0xFFE6F4EA),
-      Color(0xFF1E6B3A),
+      AppTokens.successContainer,
+      AppTokens.onSuccessContainer,
     ),
     StatusTone.warning => const StatusPalette(
-      Color(0xFFFFF4E0),
-      Color(0xFF8A5A00),
+      AppTokens.warningContainer,
+      AppTokens.onWarningContainer,
     ),
     StatusTone.info => const StatusPalette(
-      Color(0xFFE8F0FE),
-      Color(0xFF1A4F9C),
+      AppTokens.primaryContainer,
+      AppTokens.onPrimaryContainer,
     ),
     StatusTone.danger => const StatusPalette(
-      Color(0xFFFDE8E8),
-      Color(0xFF9B1C1C),
+      AppTokens.errorContainer,
+      AppTokens.onErrorContainer,
+    ),
+    StatusTone.solidDanger => const StatusPalette(
+      AppTokens.error,
+      AppTokens.onError,
+    ),
+    StatusTone.mismatch => const StatusPalette(
+      AppTokens.mismatchContainer,
+      AppTokens.onMismatchContainer,
     ),
     StatusTone.neutral => const StatusPalette(
-      Color(0xFFEEEEEE),
-      Color(0xFF424242),
+      AppTokens.neutralContainer,
+      AppTokens.onNeutralContainer,
     ),
   };
 }
 
 enum AppStatus {
-  requested('Requested', StatusTone.warning),
-  accepted('Accepted', StatusTone.info),
+  requested('Pending', StatusTone.warning),
+  accepted('Awaiting payment', StatusTone.warning),
   confirmed('Confirmed', StatusTone.success),
+  needsConfirmation('Needs confirmation', StatusTone.warning),
   completed('Completed', StatusTone.success),
-  rejected('Rejected', StatusTone.danger),
+  rejected('Rejected', StatusTone.solidDanger),
   expired('Expired', StatusTone.neutral),
-  cancelledByStudent('Cancelled by student', StatusTone.neutral),
-  cancelledByTutor('Cancelled by tutor', StatusTone.neutral),
-  paymentPending('Payment pending', StatusTone.warning),
+  cancelledByStudent('Cancelled', StatusTone.neutral),
+  cancelledByTutor('Cancelled by tutor', StatusTone.solidDanger),
+  cancellationUnderReview('Cancellation under review', StatusTone.warning),
+  underReview('Under review', StatusTone.warning),
   paid('Paid', StatusTone.success),
-  paymentFailed('Payment failed', StatusTone.danger),
-  refundRequested('Refund requested', StatusTone.warning),
-  refundApproved('Refund approved', StatusTone.info),
-  refundDeclined('Refund declined', StatusTone.danger),
-  refundProcessed('Refund processed', StatusTone.success),
-  earningEligible('Eligible', StatusTone.info),
-  earningOnReview('On review', StatusTone.warning),
-  paidOut('Paid out', StatusTone.success),
+  unpaid('Unpaid', StatusTone.neutral),
+  paymentFailed('Failed', StatusTone.danger),
+  paymentMismatch('Mismatch', StatusTone.mismatch),
+  refundNotRequested('Not requested', StatusTone.neutral),
+  refundPending('Pending', StatusTone.warning),
+  refunded('Refunded', StatusTone.info),
+  refundNotEligible('Not eligible', StatusTone.neutral),
+  payoutScheduled('Scheduled', StatusTone.info),
+  payoutPending('Pending', StatusTone.warning),
+  paidOut('Paid', StatusTone.success),
+  payoutOnHold('On hold', StatusTone.neutral),
+  payoutNotEligible('Not eligible', StatusTone.neutral),
   active('Active', StatusTone.success),
-  accountPending('Pending approval', StatusTone.warning),
-  suspended('Suspended', StatusTone.danger),
-  draft('Draft', StatusTone.neutral),
-  submitted('Submitted', StatusTone.info),
-  approved('Approved', StatusTone.success);
+  accountPending('Pending', StatusTone.warning),
+  suspended('Suspended', StatusTone.danger);
 
   const AppStatus(this.label, this.tone);
 
