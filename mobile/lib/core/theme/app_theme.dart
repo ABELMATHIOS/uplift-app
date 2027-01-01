@@ -65,7 +65,10 @@ class AppTheme {
       inputDecorationTheme: flutter.InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surface,
-        contentPadding: const flutter.EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const flutter.EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
         border: flutter.OutlineInputBorder(
           borderRadius: flutter.BorderRadius.circular(12),
           borderSide: const flutter.BorderSide(color: AppColors.border),
@@ -76,7 +79,10 @@ class AppTheme {
         ),
         focusedBorder: flutter.OutlineInputBorder(
           borderRadius: flutter.BorderRadius.circular(12),
-          borderSide: const flutter.BorderSide(color: AppColors.primary, width: 1.5),
+          borderSide: const flutter.BorderSide(
+            color: AppColors.primary,
+            width: 1.5,
+          ),
         ),
         errorBorder: flutter.OutlineInputBorder(
           borderRadius: flutter.BorderRadius.circular(12),
