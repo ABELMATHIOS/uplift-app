@@ -3,8 +3,12 @@ import 'package:flutter/material.dart';
 import '../../shared/widgets/app_button.dart';
 import '../../shared/widgets/app_status.dart';
 import '../../shared/widgets/app_text_field.dart';
+import '../../shared/widgets/booking_summary_card.dart';
 import '../../shared/widgets/empty_state.dart';
+import '../../shared/widgets/full_screen_retry.dart';
+import '../../shared/widgets/skeleton_card.dart';
 import '../../shared/widgets/status_badge.dart';
+import '../../shared/widgets/tutor_card.dart';
 
 class ComponentGalleryPage extends StatelessWidget {
   const ComponentGalleryPage({super.key});
@@ -81,6 +85,80 @@ class ComponentGalleryPage extends StatelessWidget {
                 message: 'Completed lessons will appear here.',
               ),
             ],
+          ),
+          _Section(
+            title: 'TutorCard',
+            children: [
+              TutorCard(
+                avatar: const CircleAvatar(radius: 28, child: Text('AT')),
+                name: 'Abel T.',
+                subtitle: 'Math · Grade 10',
+                ratingAvg: 4.8,
+                ratingCount: 12,
+                priceText: 'ETB 300/hr',
+                methods: const [TutorMethod.online, TutorMethod.inPerson],
+                topRated: true,
+                onTap: () {},
+              ),
+              TutorCard(
+                avatar: const CircleAvatar(radius: 28, child: Text('DB')),
+                name: 'Daniel Bekele with a very long name to test wrapping',
+                subtitle:
+                    'Mathematics, Physics, Chemistry and many more subjects',
+                priceText: 'ETB 250/hr',
+                methods: const [TutorMethod.inPerson],
+                onTap: () {},
+              ),
+            ],
+          ),
+          _Section(
+            title: 'BookingSummaryCard (several statuses)',
+            children: [
+              BookingSummaryCard(
+                avatar: const CircleAvatar(radius: 24, child: Text('AT')),
+                personName: 'Abel T.',
+                subtitle: 'Math · Grade 10',
+                whenText: '12 Nov 2026 · 4:00 PM',
+                detailText: '60 minutes · Online',
+                status: AppStatus.confirmed,
+                onTap: () {},
+              ),
+              const BookingSummaryCard(
+                avatar: CircleAvatar(radius: 24, child: Text('SW')),
+                personName: 'Selam W.',
+                subtitle: 'Physics · University',
+                whenText: '14 Nov 2026 · 10:00 AM',
+                detailText: '60 minutes · In person',
+                status: AppStatus.requested,
+              ),
+              const BookingSummaryCard(
+                avatar: CircleAvatar(radius: 24, child: Text('DK')),
+                personName: 'Dawit K.',
+                subtitle: 'English · Grade 8',
+                whenText: '16 Nov 2026 · 2:00 PM',
+                detailText: '60 minutes · Online',
+                status: AppStatus.accepted,
+              ),
+              const BookingSummaryCard(
+                avatar: CircleAvatar(radius: 24, child: Text('MT')),
+                personName: 'Meron T.',
+                subtitle: 'Physics · Grade 11',
+                whenText: '18 Nov 2026 · 5:00 PM',
+                detailText: '120 minutes · Online',
+                status: AppStatus.cancelledByTutor,
+              ),
+            ],
+          ),
+          _Section(
+            title: 'FullScreenRetry',
+            children: [
+              FullScreenRetry(title: "Couldn't load bookings", onRetry: () {}),
+              FullScreenRetry(onRetry: () {}, isRetrying: true),
+            ],
+          ),
+          const _Section(
+            title: 'SkeletonList',
+            children: [SkeletonList(count: 3)],
           ),
         ],
       ),
