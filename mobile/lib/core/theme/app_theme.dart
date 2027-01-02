@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart' as flutter;
 import 'package:google_fonts/google_fonts.dart';
 
+import 'app_tokens.dart';
+
 class AppColors {
-  static const flutter.Color primary = flutter.Color(0xFF1D4ED8);
+  static const flutter.Color primary = AppTokens.primary;
   static const flutter.Color text = flutter.Color(0xFF0F172A);
   static const flutter.Color textSecondary = flutter.Color(0xFF475569);
   static const flutter.Color surface = flutter.Color(0xFFFFFFFF);
-  static const flutter.Color bg = flutter.Color(0xFFF4F7FC);
+  static const flutter.Color bg = AppTokens.background;
   static const flutter.Color border = flutter.Color(0xFFE2E8F0);
   static const flutter.Color error = flutter.Color(0xFFDC2626);
   static const flutter.Color errorFill = flutter.Color(0xFFFEE2E2);
@@ -100,6 +102,32 @@ class AppTheme {
           textStyle: GoogleFonts.inter(
             fontSize: 14,
             fontWeight: flutter.FontWeight.w600,
+          ),
+        ),
+      ),
+      navigationBarTheme: flutter.NavigationBarThemeData(
+        backgroundColor: AppTokens.surface,
+        surfaceTintColor: flutter.Colors.transparent,
+        elevation: 0,
+        height: 64,
+        indicatorColor: flutter.Colors.transparent,
+        iconTheme: flutter.WidgetStateProperty.resolveWith(
+          (states) => flutter.IconThemeData(
+            size: 24,
+            color: states.contains(flutter.WidgetState.selected)
+                ? AppTokens.primary
+                : AppTokens.onSurfaceVariant,
+          ),
+        ),
+        labelTextStyle: flutter.WidgetStateProperty.resolveWith(
+          (states) => flutter.TextStyle(
+            fontSize: 12,
+            fontWeight: states.contains(flutter.WidgetState.selected)
+                ? flutter.FontWeight.w700
+                : flutter.FontWeight.w500,
+            color: states.contains(flutter.WidgetState.selected)
+                ? AppTokens.primary
+                : AppTokens.onSurfaceVariant,
           ),
         ),
       ),
